@@ -172,6 +172,46 @@ body.mobile-menu-open .sidebar {
     background: var(--color-brand-soft);
 }
 
+/* A barrinha da página atual cresce do meio quando a tela abre: um sinal
+   discreto de "você está aqui". No celular, os itens da gaveta chegam um
+   logo depois do outro, acompanhando o painel que desliza. */
+@media (prefers-reduced-motion: no-preference) {
+
+    .sidebar nav a.tab-active::before {
+        animation: gs-nav-indicator-in var(--duration-slow) var(--ease-emphasized) backwards;
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+
+    body.mobile-menu-open .sidebar nav a {
+        animation: gs-drawer-item-in var(--duration-slow) var(--ease-emphasized) backwards;
+        animation-delay: calc(60ms + var(--nav-i, 8) * 25ms);
+    }
+
+    .sidebar nav a:nth-child(1) { --nav-i: 0; }
+    .sidebar nav a:nth-child(2) { --nav-i: 1; }
+    .sidebar nav a:nth-child(3) { --nav-i: 2; }
+    .sidebar nav a:nth-child(4) { --nav-i: 3; }
+    .sidebar nav a:nth-child(5) { --nav-i: 4; }
+    .sidebar nav a:nth-child(6) { --nav-i: 5; }
+    .sidebar nav a:nth-child(7) { --nav-i: 6; }
+    .sidebar nav a:nth-child(8) { --nav-i: 7; }
+}
+
+@keyframes gs-nav-indicator-in {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+@keyframes gs-drawer-item-in {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+}
+
 .sidebar nav a.tab-active .nav-icon {
     color: var(--color-brand-light);
 }
@@ -283,6 +323,60 @@ body.mobile-menu-open {
     display: flex;
     flex-direction: column;
     background: transparent;
+}
+
+/* ---------- Entrada da página ----------
+   Os blocos do conteúdo (cabeçalho, números, abas, filtro, tabela) sobem
+   8px e aparecem, um logo depois do outro. É curto de propósito: a tela
+   chega arrumada em menos de meio segundo e ninguém espera por ela. Só
+   CSS, a partir da primeira pintura.
+
+   fill-mode backwards: durante a espera o bloco fica no quadro inicial e,
+   terminada a animação, não sobra transform nenhum valendo. Um transform
+   que ficasse viraria a referência dos position: fixed de dentro, e os
+   modais, que moram no conteúdo, deixariam de cobrir a barra lateral. Por
+   isso os modais ficam de fora: eles têm a própria entrada. */
+@media (prefers-reduced-motion: no-preference) {
+
+    .content > :not(.modal-create):not(.modal-edit),
+    .access-denied-card {
+        animation: gs-page-block-in var(--duration-slow) var(--ease-emphasized) backwards;
+        animation-delay: calc(var(--block-i, 5) * var(--stagger-step));
+    }
+
+    .content > :nth-child(1) { --block-i: 0; }
+    .content > :nth-child(2) { --block-i: 1; }
+    .content > :nth-child(3) { --block-i: 2; }
+    .content > :nth-child(4) { --block-i: 3; }
+    .content > :nth-child(5) { --block-i: 4; }
+    .access-denied-card { --block-i: 0; }
+
+    /* Na faixa de números o conteúdo de cada célula chega um instante
+       depois da anterior, da esquerda para a direita. Anima o conteúdo e
+       não a célula: com a célula transparente, o fundo da grade (a cor
+       das divisórias) aparecia como um bloco cinza. */
+    .cards .card > * {
+        animation: gs-fade-in var(--duration-slow) var(--ease-out) backwards;
+        animation-delay: calc(var(--stagger-step) + var(--card-i, 4) * 40ms);
+    }
+
+    .cards .card:nth-child(1) { --card-i: 0; }
+    .cards .card:nth-child(2) { --card-i: 1; }
+    .cards .card:nth-child(3) { --card-i: 2; }
+    .cards .card:nth-child(4) { --card-i: 3; }
+}
+
+@keyframes gs-page-block-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@keyframes gs-fade-in {
+    from {
+        opacity: 0;
+    }
 }
 
 /* Topbar */
