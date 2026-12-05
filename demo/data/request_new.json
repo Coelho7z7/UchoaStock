@@ -1,0 +1,85 @@
+{
+ "Site": {
+  "ID": 1,
+  "Name": "Residencial Jatiúca"
+ },
+ "Blocker": "",
+ "MaxItems": 20,
+ "Note": "",
+ "Rows": [
+  {
+   "MaterialID": 148,
+   "Quantity": "40"
+  },
+  {
+   "MaterialID": 145,
+   "Quantity": "60"
+  },
+  {
+   "MaterialID": 0,
+   "Quantity": ""
+  }
+ ],
+ "Materials": [
+  {
+   "ID": 148,
+   "Name": "Cimento CP-II 50kg",
+   "Unit": "sc",
+   "FormattedBalance": "8"
+  },
+  {
+   "ID": 147,
+   "Name": "Areia média lavada",
+   "Unit": "m³",
+   "FormattedBalance": "34"
+  },
+  {
+   "ID": 146,
+   "Name": "Brita 1",
+   "Unit": "m³",
+   "FormattedBalance": "18"
+  },
+  {
+   "ID": 145,
+   "Name": "Vergalhão CA-50 10mm",
+   "Unit": "br",
+   "FormattedBalance": "0"
+  },
+  {
+   "ID": 144,
+   "Name": "Bloco cerâmico 9x19x19",
+   "Unit": "un",
+   "FormattedBalance": "4.860"
+  },
+  {
+   "ID": 143,
+   "Name": "Argamassa AC-III 20kg",
+   "Unit": "sc",
+   "FormattedBalance": "6"
+  },
+  {
+   "ID": 142,
+   "Name": "Tubo PVC 100mm",
+   "Unit": "m",
+   "FormattedBalance": "4,5"
+  },
+  {
+   "ID": 141,
+   "Name": "Telha fibrocimento 2,44m",
+   "Unit": "un",
+   "FormattedBalance": "120"
+  },
+  {
+   "ID": 140,
+   "Name": "Prego 18x27",
+   "Unit": "kg",
+   "FormattedBalance": "42"
+  },
+  {
+   "ID": 139,
+   "Name": "Tinta acrílica branca 18L",
+   "Unit": "lt",
+   "FormattedBalance": "9"
+  }
+ ]
+}

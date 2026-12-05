@@ -1,0 +1,80 @@
+{
+ "Summary": {
+  "Entries": 38,
+  "Exits": 96,
+  "Materials": 27
+ },
+ "FormattedFrom": "05/11/2026",
+ "FormattedTo": "05/12/2026",
+ "From": "2026-11-05",
+ "To": "2026-12-05",
+ "MaterialsExtra": 17,
+ "Shortcuts": [
+  {
+   "Label": "Últimos 7 dias",
+   "From": "2026-11-28",
+   "To": "2026-12-05",
+   "Active": false
+  },
+  {
+   "Label": "Últimos 30 dias",
+   "From": "2026-11-05",
+   "To": "2026-12-05",
+   "Active": true
+  },
+  {
+   "Label": "Este ano",
+   "From": "2026-01-01",
+   "To": "2026-12-05",
+   "Active": false
+  }
+ ],
+ "Materials": [
+  {
+   "Material": "Cimento CP-II 50kg",
+   "Unit": "sc",
+   "FormattedEntered": "200",
+   "FormattedExited": "262",
+   "ExitCount": 21,
+   "FormattedBalance": "−62",
+   "Balance": -62.0
+  },
+  {
+   "Material": "Bloco cerâmico 9x19x19",
+   "Unit": "un",
+   "FormattedEntered": "8.000",
+   "FormattedExited": "5.640",
+   "ExitCount": 14,
+   "FormattedBalance": "+2.360",
+   "Balance": 2360.0
+  },
+  {
+   "Material": "Areia média lavada",
+   "Unit": "m³",
+   "FormattedEntered": "36",
+   "FormattedExited": "30",
+   "ExitCount": 9,
+   "FormattedBalance": "+6",
+   "Balance": 6.0
+  },
+  {
+   "Material": "Vergalhão CA-50 10mm",
+   "Unit": "br",
+   "FormattedEntered": "120",
+   "FormattedExited": "160",
+   "ExitCount": 8,
+   "FormattedBalance": "−40",
+   "Balance": -40.0
+  },
+  {
+   "Material": "Argamassa AC-III 20kg",
+   "Unit": "sc",
+   "FormattedEntered": "40",
+   "FormattedExited": "34",
+   "ExitCount": 7,
+   "FormattedBalance": "+6",
+   "Balance": 6.0
+  }
+ ],
+ "Sites": []
+}

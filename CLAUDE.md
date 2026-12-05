@@ -295,6 +295,10 @@ Entradas e saídas mexem em dados que não podem ficar inconsistentes.
 - Não colocar credencial neste arquivo nem em código, nem de teste.
 - Ao mostrar erro ao usuário, não vazar detalhe interno do banco.
 
+### Demonstração estática
+
+`demo/` gera uma versão estática das telas, com dados fictícios em `demo/data/*.json`, que o workflow `demo.yml` publica no Cloudflare Pages. Ela não toca no banco nem no backend: só usa os templates e o CSS. Ao criar ou mudar um campo usado num template, atualize o JSON da tela em `demo/data/`. Número inteiro vai sem ponto (`3`), campo `float64` do Go vai com ponto (`-62.0`). O `TestBuildDemo` quebra se alguma tela não renderizar. Nunca coloque dado real (nome de funcionário, e-mail, obra de verdade) nesses arquivos: eles ficam públicos.
+
 ### Rodar localmente
 
 Use `./dev.sh` (ignorado pelo git) — sobe o servidor com contas de desenvolvimento.
