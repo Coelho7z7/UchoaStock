@@ -1,0 +1,120 @@
+{
+ "Users": [
+  {
+   "ID": 1,
+   "Name": "Matheus Coelho",
+   "Email": "matheus@exemplo.com",
+   "Role": "admin",
+   "SiteName": "",
+   "Status": ""
+  },
+  {
+   "ID": 4,
+   "Name": "Fernanda Oliveira",
+   "Email": "fernanda@exemplo.com",
+   "Role": "gestor",
+   "SiteName": "Residencial Jatiúca",
+   "Status": ""
+  },
+  {
+   "ID": 6,
+   "Name": "Juliana Castro",
+   "Email": "juliana@exemplo.com",
+   "Role": "almoxarife",
+   "SiteName": "Residencial Jatiúca",
+   "Status": ""
+  },
+  {
+   "ID": 7,
+   "Name": "Carlos Lima",
+   "Email": "carlos@exemplo.com",
+   "Role": "solicitante",
+   "SiteName": "Residencial Jatiúca",
+   "Status": ""
+  },
+  {
+   "ID": 8,
+   "Name": "Rafael Martins",
+   "Email": "rafael@exemplo.com",
+   "Role": "almoxarife",
+   "SiteName": "Pavimentação AL-101 Norte",
+   "Status": ""
+  },
+  {
+   "ID": 9,
+   "Name": "Paulo Nunes",
+   "Email": "paulo@exemplo.com",
+   "Role": "auditor",
+   "SiteName": "Residencial Jatiúca",
+   "Status": ""
+  }
+ ],
+ "Manageable": {
+  "4": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true
+ },
+ "PasswordResettable": {
+  "4": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true
+ },
+ "Roles": [
+  {
+   "Value": "admin",
+   "Label": "Administrador"
+  },
+  {
+   "Value": "gestor",
+   "Label": "Gestor"
+  },
+  {
+   "Value": "almoxarife",
+   "Label": "Almoxarife"
+  },
+  {
+   "Value": "solicitante",
+   "Label": "Solicitante"
+  },
+  {
+   "Value": "auditor",
+   "Label": "Auditor"
+  }
+ ],
+ "Sites": [
+  {
+   "ID": 1,
+   "Name": "Residencial Jatiúca",
+   "Status": "ANDAMENTO"
+  },
+  {
+   "ID": 2,
+   "Name": "Escola Estadual Benedito Bentes",
+   "Status": "ANDAMENTO"
+  },
+  {
+   "ID": 3,
+   "Name": "Pavimentação AL-101 Norte",
+   "Status": "PARALISADA"
+  },
+  {
+   "ID": 4,
+   "Name": "Edifício Ponta Verde",
+   "Status": "CONCLUIDA"
+  },
+  {
+   "ID": 5,
+   "Name": "Almoxarifado central",
+   "Status": "ANDAMENTO"
+  }
+ ],
+ "Role": "",
+ "SiteID": 0,
+ "UserID": 1,
+ "Search": "",
+ "TotalPages": 1
+}

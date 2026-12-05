@@ -1,0 +1,64 @@
+{
+ "Suppliers": [
+  {
+   "ID": 12,
+   "Name": "Cimentos Nordeste Ltda.",
+   "FormattedCNPJ": "12.345.678/0001-90",
+   "City": "Maceió",
+   "Contact": "Paula Ribeiro",
+   "Phone": "(82) 3214-5566",
+   "Email": "vendas@cimentosnordeste.com.br",
+   "Active": true,
+   "Note": "Entrega em até 48h"
+  },
+  {
+   "ID": 11,
+   "Name": "Aço Forte Distribuidora",
+   "FormattedCNPJ": "23.456.789/0001-01",
+   "City": "Recife",
+   "Contact": "Marcos Souza",
+   "Phone": "(81) 3333-1020",
+   "Email": "comercial@acoforte.com.br",
+   "Active": true,
+   "Note": ""
+  },
+  {
+   "ID": 9,
+   "Name": "Areal São Miguel",
+   "FormattedCNPJ": "34.567.890/0001-12",
+   "City": "São Miguel dos Campos",
+   "Contact": "José Almeida",
+   "Phone": "(82) 99812-4410",
+   "Email": "",
+   "Active": true,
+   "Note": "Areia e brita"
+  },
+  {
+   "ID": 7,
+   "Name": "Hidráulica Alagoas",
+   "FormattedCNPJ": "45.678.901/0001-23",
+   "City": "Maceió",
+   "Contact": "Beatriz Nunes",
+   "Phone": "(82) 3022-7788",
+   "Email": "contato@hidraulicaal.com.br",
+   "Active": false,
+   "Note": ""
+  }
+ ],
+ "CanManageSuppliers": true,
+ "Status": "",
+ "Search": "",
+ "Total": 4,
+ "TotalPages": 1,
+ "Statuses": [
+  {
+   "Value": "",
+   "Label": "Ativos"
+  },
+  {
+   "Value": "todos",
+   "Label": "Todos"
+  }
+ ],
+ "Form": null
+}

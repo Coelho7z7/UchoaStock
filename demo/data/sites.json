@@ -1,0 +1,123 @@
+{
+ "Sites": [
+  {
+   "ID": 1,
+   "Name": "Residencial Jatiúca",
+   "City": "Maceió",
+   "Manager": "Fernanda Oliveira",
+   "Type": "OBRA",
+   "FormattedType": "Residencial",
+   "Status": "ANDAMENTO",
+   "FormattedStatus": "Em andamento"
+  },
+  {
+   "ID": 2,
+   "Name": "Escola Estadual Benedito Bentes",
+   "City": "Maceió",
+   "Manager": "Carlos Lima",
+   "Type": "OBRA",
+   "FormattedType": "Obra pública",
+   "Status": "ANDAMENTO",
+   "FormattedStatus": "Em andamento"
+  },
+  {
+   "ID": 3,
+   "Name": "Pavimentação AL-101 Norte",
+   "City": "Barra de Santo Antônio",
+   "Manager": "Rafael Martins",
+   "Type": "OBRA",
+   "FormattedType": "Infraestrutura",
+   "Status": "PARALISADA",
+   "FormattedStatus": "Paralisada"
+  },
+  {
+   "ID": 4,
+   "Name": "Edifício Ponta Verde",
+   "City": "Maceió",
+   "Manager": "Juliana Castro",
+   "Type": "OBRA",
+   "FormattedType": "Residencial",
+   "Status": "CONCLUIDA",
+   "FormattedStatus": "Concluída"
+  },
+  {
+   "ID": 5,
+   "Name": "Almoxarifado central",
+   "City": "Maceió",
+   "Manager": "Matheus Coelho",
+   "Type": "CENTRAL",
+   "FormattedType": "Almoxarifado",
+   "Status": "ANDAMENTO",
+   "FormattedStatus": "Em andamento"
+  }
+ ],
+ "Teams": {
+  "1": [
+   "Fernanda Oliveira",
+   "Juliana Castro",
+   "Carlos Lima"
+  ],
+  "2": [
+   "Carlos Lima",
+   "Rafael Martins"
+  ],
+  "3": [
+   "Rafael Martins"
+  ],
+  "5": [
+   "Matheus Coelho"
+  ]
+ },
+ "AllSites": [
+  {
+   "ID": 1,
+   "Name": "Residencial Jatiúca",
+   "Status": "ANDAMENTO"
+  },
+  {
+   "ID": 2,
+   "Name": "Escola Estadual Benedito Bentes",
+   "Status": "ANDAMENTO"
+  },
+  {
+   "ID": 3,
+   "Name": "Pavimentação AL-101 Norte",
+   "Status": "PARALISADA"
+  },
+  {
+   "ID": 4,
+   "Name": "Edifício Ponta Verde",
+   "Status": "CONCLUIDA"
+  },
+  {
+   "ID": 5,
+   "Name": "Almoxarifado central",
+   "Status": "ANDAMENTO"
+  }
+ ],
+ "CanCreateSite": true,
+ "CanManageSites": true,
+ "CanReopenSite": true,
+ "OwnSiteID": 1,
+ "Status": "",
+ "Search": "",
+ "Statuses": [
+  {
+   "Value": "",
+   "Label": "Todas as situações"
+  },
+  {
+   "Value": "ANDAMENTO",
+   "Label": "Em andamento"
+  },
+  {
+   "Value": "PARALISADA",
+   "Label": "Paralisadas"
+  },
+  {
+   "Value": "CONCLUIDA",
+   "Label": "Concluídas"
+  }
+ ],
+ "Form": null
+}
