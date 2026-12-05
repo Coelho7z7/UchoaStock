@@ -1,0 +1,65 @@
+{
+ "User": {
+  "Name": "Matheus Coelho",
+  "Role": "admin",
+  "SiteName": "Residencial Jatiúca"
+ },
+ "CanManageUsers": true,
+ "CanEditMaterial": true,
+ "Nav": {
+  "CanViewInventory": true,
+  "InventoryPending": 1,
+  "Pending": 3,
+  "ToServe": 2,
+  "CanViewReports": true
+ },
+ "Scope": {
+  "Current": {
+   "ID": 1,
+   "Name": "Residencial Jatiúca",
+   "FormattedType": "Residencial",
+   "FormattedStatus": "Em andamento",
+   "Status": "ANDAMENTO"
+  },
+  "CanSeeAll": true,
+  "ReturnTo": "/dashboard",
+  "SiteID": 1,
+  "CanMove": true,
+  "CanManage": true,
+  "CanMoveStock": true,
+  "OwnSiteName": "Residencial Jatiúca",
+  "Sites": [
+   {
+    "ID": 1,
+    "Name": "Residencial Jatiúca",
+    "Status": "ANDAMENTO"
+   },
+   {
+    "ID": 2,
+    "Name": "Escola Estadual Benedito Bentes",
+    "Status": "ANDAMENTO"
+   },
+   {
+    "ID": 3,
+    "Name": "Pavimentação AL-101 Norte",
+    "Status": "PARALISADA"
+   },
+   {
+    "ID": 4,
+    "Name": "Edifício Ponta Verde",
+    "Status": "CONCLUIDA"
+   },
+   {
+    "ID": 5,
+    "Name": "Almoxarifado central",
+    "Status": "ANDAMENTO"
+   }
+  ]
+ },
+ "Page": 1,
+ "TotalPages": 3,
+ "NextPage": 2,
+ "PreviousPage": 1,
+ "Search": "",
+ "Order": "recentes"
+}

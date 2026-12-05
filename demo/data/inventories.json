@@ -1,0 +1,83 @@
+{
+ "Inventories": [
+  {
+   "ID": 14,
+   "Code": "INV-014",
+   "SiteName": "Residencial Jatiúca",
+   "OpenedByName": "Matheus Coelho",
+   "OpenedDate": "04/12/2026",
+   "ItemCount": 48,
+   "CountedCount": 48,
+   "DifferenceCount": 3,
+   "Status": "AGUARDANDO_APROVACAO",
+   "FormattedStatus": "Aguardando aprovação"
+  },
+  {
+   "ID": 12,
+   "Code": "INV-012",
+   "SiteName": "Residencial Jatiúca",
+   "OpenedByName": "Juliana Castro",
+   "OpenedDate": "06/11/2026",
+   "ItemCount": 45,
+   "CountedCount": 45,
+   "DifferenceCount": 1,
+   "Status": "APROVADO",
+   "FormattedStatus": "Aprovado"
+  },
+  {
+   "ID": 9,
+   "Code": "INV-009",
+   "SiteName": "Residencial Jatiúca",
+   "OpenedByName": "Juliana Castro",
+   "OpenedDate": "02/10/2026",
+   "ItemCount": 41,
+   "CountedCount": 12,
+   "DifferenceCount": 0,
+   "Status": "CANCELADO",
+   "FormattedStatus": "Cancelado"
+  }
+ ],
+ "CanStart": true,
+ "StartOpen": false,
+ "StartSites": [
+  {
+   "ID": 1,
+   "Name": "Residencial Jatiúca",
+   "Status": "ANDAMENTO"
+  },
+  {
+   "ID": 2,
+   "Name": "Escola Estadual Benedito Bentes",
+   "Status": "ANDAMENTO"
+  },
+  {
+   "ID": 3,
+   "Name": "Pavimentação AL-101 Norte",
+   "Status": "PARALISADA"
+  }
+ ],
+ "StartSiteID": 1,
+ "Status": "",
+ "Search": "",
+ "Total": 3,
+ "TotalPages": 1,
+ "Error": "",
+ "Statuses": [
+  {
+   "Value": "",
+   "Label": "Todas as situações"
+  },
+  {
+   "Value": "EM_CONTAGEM",
+   "Label": "Em contagem"
+  },
+  {
+   "Value": "AGUARDANDO_APROVACAO",
+   "Label": "Aguardando aprovação"
+  },
+  {
+   "Value": "APROVADO",
+   "Label": "Aprovados"
+  }
+ ]
+}

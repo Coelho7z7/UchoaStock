@@ -1,0 +1,69 @@
+/* Estilos que só existem na demonstração estática (ver demo.js). Usam os
+   tokens do sistema, carregados antes pelo tokens.css. */
+
+/* Faixa "versão de demonstração", no canto de baixo à direita. Fica acima
+   do conteúdo e abaixo dos toasts. */
+.demo-banner {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    left: var(--space-4);
+    z-index: var(--z-overlay);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border-strong);
+    border-left: 2px solid var(--color-brand-soft);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.demo-banner p {
+    flex: 1;
+    margin: 0;
+    line-height: var(--leading-normal);
+}
+
+.demo-banner a {
+    color: var(--color-brand-light);
+    white-space: nowrap;
+}
+
+.demo-banner button {
+    display: inline-grid;
+    place-items: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    flex: 0 0 var(--touch-target);
+    font: inherit;
+    font-size: var(--text-lg);
+    color: var(--color-text-subtle);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.demo-banner button:hover {
+    color: var(--color-text);
+    background: var(--color-surface-hover);
+}
+
+@media (min-width: 768px) {
+
+    .demo-banner {
+        left: auto;
+        max-width: 420px;
+    }
+}
+
+/* Linha embaixo do botão "Entrar" explicando o login da demonstração. */
+.demo-login-hint {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-brand-light);
+}
