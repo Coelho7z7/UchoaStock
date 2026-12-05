@@ -4,171 +4,177 @@
    Os outros arquivos CSS não usam valor solto, sempre var(--token): assim,
    para mudar uma cor, basta mexer num lugar só. */
 
-/* Fonte Inter, servida pelo próprio sistema.
+/* Fonte IBM Plex Sans, servida pelo próprio sistema.
 
-   Os arquivos ficam em frontend/static/css/fonts/ e são servidos em
-   /css/fonts/, junto com o CSS (o caminho abaixo é relativo a este
-   arquivo), então não precisou de rota nova.
+   Uma fonte de origem industrial e de engenharia, que combina com quem
+   controla material de obra: desenho firme, números largos e fáceis de ler
+   em tabela. Os arquivos ficam em frontend/static/css/fonts/ e são servidos
+   em /css/fonts/, junto com o CSS (o caminho abaixo é relativo a este
+   arquivo).
 
    Com font-display: swap o texto aparece na hora com a fonte do sistema e
-   troca quando a Inter termina de carregar. Na obra, com internet ruim,
+   troca quando a Plex termina de carregar. Na obra, com internet ruim,
    isso evita ficar olhando tela em branco. */
 
 @font-face {
-    font-family: 'Inter';
+    font-family: 'IBM Plex Sans';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/inter-400.woff2') format('woff2');
+    src: url('fonts/plex-sans-400.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Inter';
+    font-family: 'IBM Plex Sans';
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url('fonts/inter-500.woff2') format('woff2');
+    src: url('fonts/plex-sans-500.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Inter';
+    font-family: 'IBM Plex Sans';
     font-style: normal;
     font-weight: 600;
     font-display: swap;
-    src: url('fonts/inter-600.woff2') format('woff2');
+    src: url('fonts/plex-sans-600.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Inter';
+    font-family: 'IBM Plex Sans';
     font-style: normal;
     font-weight: 700;
     font-display: swap;
-    src: url('fonts/inter-700.woff2') format('woff2');
+    src: url('fonts/plex-sans-700.woff2') format('woff2');
 }
 
 :root {
 
-    /* Marca: o azul da logo da Uchôa. No fundo escuro o tom cheio serve
-       para preencher botão; texto e link usam o tom claro. */
+    /* Marca: o azul da logo da Uchôa. Ele é a única cor forte da tela e
+       aparece pouco: botão principal, item ativo do menu e foco. Texto e
+       link usam o tom claro, que tem contraste sobre o fundo escuro. */
 
-    --color-brand: #1E64BE;
-    --color-brand-strong: #17509A;
+    --color-brand: #2563C4;
+    --color-brand-strong: #1D4F9E;
     --color-brand-light: #8AC7FF;
-    /* contraste de 9.8:1 sobre o card (AAA): é o tom de texto e link */
-    --color-brand-soft: #4A8AD6;
-    --color-brand-tint: rgba(30, 100, 190, 0.16);
-    --color-brand-border: rgba(30, 100, 190, 0.38);
+    /* contraste de 10:1 sobre o card (AAA): é o tom de texto e link */
+    --color-brand-soft: #5B93DB;
+    --color-brand-tint: rgba(37, 99, 196, 0.14);
+    --color-brand-border: rgba(91, 147, 219, 0.40);
 
-    /* Superfícies. O sistema é de tema escuro, e os fundos são tons de
-       azul-marinho tirados do mesmo azul da logo, para tudo combinar com
-       a marca. */
+    /* Superfícies. Grafite levemente azulado, como concreto à sombra: cor
+       chapada, sem degradê. A hierarquia vem do tom de cada camada e das
+       bordas finas, não de brilho nem de sombra. */
 
-    --color-bg: #06101F;
-    --color-bg-gradient: radial-gradient(circle at 75% 0%, #10284D 0%, #06101F 48%, #040A15 100%);
-    --color-surface: #0E1B31;
-    --color-surface-alt: #122240;
-    --color-surface-hover: #182B4D;
-    --color-sidebar: #081529;
-    --color-sidebar-gradient: linear-gradient(180deg, #0B1C38 0%, #081529 100%);
-    --color-sidebar-hover: #182B4D;
-    --color-topbar: rgba(8, 21, 41, 0.88);
-    --color-overlay: rgba(2, 6, 14, 0.72);
+    --color-bg: #0C1015;
+    --color-bg-gradient: none;
+    --color-surface: #12171E;
+    --color-surface-alt: #171D26;
+    --color-surface-hover: #1C2430;
+    --color-sidebar: #0C1015;
+    --color-sidebar-gradient: none;
+    --color-sidebar-hover: #161C25;
+    --color-topbar: rgba(12, 16, 21, 0.92);
+    --color-overlay: rgba(5, 7, 10, 0.72);
 
-    /* Painel de apresentação do login: degradê do marinho até o azul da
-       marca, com uma malha de pontos por cima. */
-    --color-hero-gradient: linear-gradient(160deg, #081529 0%, #0B1E3E 55%, #15397A 100%);
-    --color-hero-dots: rgba(138, 199, 255, 0.12);
+    /* Painel de apresentação do login: o fundo chapado com a malha de uma
+       prancha de projeto por cima (linhas finas a cada 24px, e uma mais
+       marcada a cada 120px). */
+    --color-hero-gradient: #0E141B;
+    --color-hero-dots: rgba(138, 199, 255, 0.06);
+    --color-hero-grid-major: rgba(138, 199, 255, 0.09);
 
-    /* Faixas da marca: o desenho da logo, quatro linhas que sobem num
-       degrau em curva. A máscara dá só o formato (o preto dela não
-       aparece) e o fill dá a cor, de transparente até o azul da marca.
-       Separando as duas coisas, a cor continua vindo dos tokens e o mesmo
-       desenho serve no topo das telas, nos modais e nos cartões, sem
-       repetir SVG em cada template. */
-    --brand-waves-mask: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 100'%3E%3Cg fill='none' stroke='%23000' stroke-width='10'%3E%3Cpath d='M0 26H636C660 26 664 14 688 14H800'/%3E%3Cpath d='M0 46H636C660 46 664 36 688 36H800'/%3E%3Cpath d='M0 66H636C660 66 664 58 688 58H800'/%3E%3Cpath d='M0 86H636C660 86 664 80 688 80H800'/%3E%3C/g%3E%3C/svg%3E");
-    --brand-waves-fill: linear-gradient(90deg, transparent 0%, var(--color-brand-border) 55%, var(--color-brand) 100%);
+    /* As faixas da marca não aparecem mais como enfeite nas telas (só a
+       logo continua): os dois tokens ficam vazios para quem ainda os usa. */
+    --brand-waves-mask: none;
+    --brand-waves-fill: transparent;
 
     /* Texto. O número é o contraste sobre o card. */
 
-    --color-text: #E8F0FB;
-    /* 15.0:1, AAA */
-    --color-text-muted: #A9BCD6;
-    /* 8.9:1, AAA */
-    --color-text-subtle: #8FA5C4;
-    /* 6.8:1, AA */
-    --color-text-invert: #F8FBFF;
-    --color-text-sidebar: #CAD7EA;
+    --color-text: #E6EAF0;
+    /* 14.9:1, AAA */
+    --color-text-muted: #A3ADBB;
+    /* 7.9:1, AAA */
+    --color-text-subtle: #848E9C;
+    /* 5.4:1, AA */
+    --color-text-invert: #F8FAFC;
+    --color-text-sidebar: #C3CAD4;
 
-    /* Bordas, levemente azuladas em vez de cinza puro. */
+    /* Bordas: cinza neutro. Elas é que separam as áreas. */
 
-    --color-border: rgba(120, 160, 220, 0.16);
-    --color-border-strong: rgba(120, 160, 220, 0.30);
-    --color-border-dark: rgba(120, 160, 220, 0.16);
+    --color-border: #212934;
+    --color-border-strong: #2E3845;
+    --color-border-dark: #1A2029;
 
     /* A borda de input precisa aparecer de verdade: a WCAG (1.4.11) pede
        contraste de 3:1 para controles. As bordas de cima só separam
-       áreas e são decorativas, então não serviriam aqui. Esta tem 3.6:1
+       áreas e são decorativas, então não serviriam aqui. Esta tem 3.1:1
        sobre o card. */
-    --color-border-input: #5B7499;
+    --color-border-input: #5A6676;
 
-    /* Cores de status (sucesso, erro, aviso). No tema escuro o texto usa
-       o tom claro, e o fundo é a mesma cor translúcida por cima do card. */
+    /* Cores de status. A tela fica nas cores da Uchôa: o azul e os cinzas.
+       Os nomes dos tokens continuam os de antes (sucesso, aviso...) para
+       não mexer em todo o CSS, mas os valores seguem três papéis só:
 
-    --color-success: #9FE3B0;
-    /* 11.6:1 sobre o card, AAA */
-    --color-success-tint: rgba(34, 197, 94, 0.16);
-    --color-success-text: #9FE3B0;
-    --color-success-solid: #16A34A;
+       - azul (warning, info): pede atenção ou está em andamento, como
+         material acabando, solicitação pendente, inventário em contagem
+       - cinza (success, gold): tudo certo ou encerrado, como solicitação
+         atendida, entrada registrada, inventário aprovado
+       - vermelho (danger): erro, material que acabou e ação que apaga
 
-    --color-danger: #FCA5A5;
-    /* 9.1:1 sobre o card, AAA */
-    --color-danger-tint: rgba(220, 38, 38, 0.18);
-    --color-danger-text: #FCA5A5;
-    --color-danger-solid: #DC2626;
-    --color-danger-strong: #B91C1C;
+       Assim o vermelho continua chamando atenção, porque é a única cor
+       quente da tela. */
+
+    --color-success: #C3CAD4;
+    /* 11.3:1 sobre o card, AAA */
+    --color-success-tint: rgba(255, 255, 255, 0.05);
+    --color-success-text: #C3CAD4;
+    --color-success-solid: #3A4554;
+
+    --color-danger: #F2A19A;
+    /* 8.9:1 sobre o card, AAA */
+    --color-danger-tint: rgba(214, 84, 72, 0.13);
+    --color-danger-text: #F2A19A;
+    --color-danger-solid: #C2453A;
+    --color-danger-strong: #A3372E;
     /* hover do botão de confirmar remoção */
 
-    --color-warning: #FBBF62;
-    /* 10.4:1 sobre o card, AAA */
-    --color-warning-tint: rgba(217, 119, 6, 0.18);
-    --color-warning-text: #FBBF62;
-    --color-warning-solid: #D97706;
+    --color-warning: #8AC7FF;
+    /* 10:1 sobre o card, AAA */
+    --color-warning-tint: rgba(91, 147, 219, 0.14);
+    --color-warning-text: #8AC7FF;
+    --color-warning-solid: #2563C4;
 
     --color-info: var(--color-brand-light);
-    --color-info-tint: rgba(30, 100, 190, 0.16);
+    --color-info-tint: rgba(91, 147, 219, 0.14);
     --color-info-text: #8AC7FF;
 
-    /* Dourado de destaque. */
-    --color-gold: #F5B942;
-    --color-gold-tint: rgba(245, 185, 66, 0.16);
-    --color-gold-border: rgba(245, 185, 66, 0.32);
+    /* Destaque secundário (ajuste de inventário, solicitação parcial):
+       cinza também. */
+    --color-gold: #C3CAD4;
+    --color-gold-tint: rgba(255, 255, 255, 0.05);
+    --color-gold-border: var(--color-border-strong);
 
-    /* Efeitos: o texto do botão azul e as camadas translúcidas das
-       animações (onda do clique, brilho, trilho do spinner, anel de foco
-       com erro). O número no nome dos brancos é a opacidade em %. */
+    /* Camadas translúcidas das respostas ao clique (trilho do spinner,
+       anel de foco com erro). O número no nome dos brancos é a opacidade
+       em %. Brilhos e halos decorativos foram desligados. */
 
     --color-on-brand: #FFFFFF;
-    --color-white-8: rgba(255, 255, 255, 0.08);
-    --color-white-10: rgba(255, 255, 255, 0.10);
-    --color-white-18: rgba(255, 255, 255, 0.18);
-    --color-white-35: rgba(255, 255, 255, 0.35);
-    --color-white-45: rgba(255, 255, 255, 0.45);
-    --color-brand-shine: rgba(30, 100, 190, 0.18);
-    --color-brand-glow: rgba(30, 100, 190, 0.35);
-    --color-danger-ring: rgba(185, 28, 28, 0.22);
+    --color-white-8: rgba(255, 255, 255, 0.06);
+    --color-white-10: rgba(255, 255, 255, 0.08);
+    --color-white-18: rgba(255, 255, 255, 0.14);
+    --color-white-35: rgba(255, 255, 255, 0.30);
+    --color-white-45: rgba(255, 255, 255, 0.40);
+    --color-brand-shine: transparent;
+    --color-brand-glow: transparent;
+    --color-danger-ring: rgba(194, 69, 58, 0.24);
 
-    /* Azul da marca um pouco mais aceso, para o hover do botão principal:
-       em tema escuro, clarear dá mais sensação de resposta que escurecer.
-       Texto branco sobre ele: 4.7:1 — AA. */
-    --color-brand-bright: #2A74D0;
-    /* Brilho de cima para baixo por cima do botão principal: dá volume
-       sem mudar a cor de base (o hover troca só o background-color, e
-       por isso a transição continua suave). */
-    --gradient-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 60%);
-    /* Brilho que nasce do canto superior direito do cabeçalho de página,
-       do lado das faixas da marca. */
-    --gradient-hero-glow: radial-gradient(circle at 100% 0%, rgba(30, 100, 190, 0.18) 0%, rgba(30, 100, 190, 0) 55%);
-    --color-selection: rgba(74, 138, 214, 0.38);
+    /* Azul do botão principal no hover: um pouco mais aceso. Texto branco
+       sobre ele: 4.9:1, AA. */
+    --color-brand-bright: #2E6FD3;
+    --gradient-sheen: none;
+    --gradient-hero-glow: none;
+    --color-selection: rgba(91, 147, 219, 0.38);
 
     /* ---------- Espaçamento: escala de 4px ----------
        Substitui os 92 valores px soltos do CSS antigo. */
@@ -190,7 +196,7 @@
     /* Tipografia: oito tamanhos fixos e dois fluidos. O 5xl e os
        "display" são só para o título do login. */
 
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
         Roboto, 'Helvetica Neue', Arial, sans-serif;
 
     --text-xs: 11px;
@@ -218,32 +224,31 @@
     --leading-relaxed: 1.65;
 
     --tracking-tight: -0.02em;
-    --tracking-wide: 0.08em;
+    --tracking-wide: 0.01em;
 
     /* Raios de borda */
 
-    --radius-xs: 3px;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --radius-xl: 20px;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
     --radius-full: 999px;
 
-    /* Sombras. No fundo escuro uma sombra fraca não aparece, por isso
-       elas são mais fortes do que seriam num tema claro. */
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.36);
-    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
-    --shadow-focus: 0 0 0 3px rgba(74, 138, 214, 0.45);
-    /* Filete de luz no topo de cartões e painéis. Em tema escuro é o que
-       separa a superfície do fundo com elegância: parece uma borda
-       iluminada de cima, não uma linha desenhada. Vai junto com a sombra. */
-    --shadow-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    /* Halo azul do botão principal no hover. */
-    --shadow-brand: 0 8px 22px rgba(30, 100, 190, 0.38);
-    /* Sombra da topbar quando a página rola: marca que o conteúdo está
-       passando por baixo dela. */
-    --shadow-topbar: 0 10px 28px rgba(2, 6, 14, 0.45);
+    /* Sombras. Só o que flutua sobre a tela tem sombra (menu suspenso,
+       modal, toast); cartão e painel ficam rentes ao fundo, separados pela
+       borda. O foco é um anel de 2px, afastado do elemento pela cor do
+       fundo, para aparecer sobre qualquer superfície. */
+    --shadow-sm: none;
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+    --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-brand-soft);
+    /* O filete de luz no topo dos cartões e o halo azul do botão foram
+       desligados: os tokens continuam para quem ainda os usa. */
+    --shadow-highlight: 0 0 0 transparent;
+    --shadow-brand: 0 0 0 transparent;
+    /* Linha embaixo da topbar quando a página rola. */
+    --shadow-topbar: 0 1px 0 var(--color-border);
 
     /* ---------- Movimento ----------
        Três curvas, cada uma com um papel:

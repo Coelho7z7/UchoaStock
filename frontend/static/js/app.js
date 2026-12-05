@@ -197,12 +197,9 @@ function initAnimations() {
         return;
     }
 
-    // A entrada do conteúdo (antes animateContentEntrance) é CSS puro
-    // agora, em layout.css: começa na primeira pintura, sem piscar.
-    enableClickRipple();
-    animateRowsCascade();
-    animateCards();
-    animateCounters();
+    // Animação só onde ela responde a algo que a pessoa fez. A entrada da
+    // página em cascata, as linhas e os números que subiam e a onda do
+    // clique saíram: eram enfeite e atrasavam a leitura.
     animateLoginError();
 }
 
@@ -512,7 +509,6 @@ function enableLiveSearch() {
                         const incoming = document.importNode(replacements[index], true);
                         if (animate) {
                             incoming.classList.add("gs-region-in");
-                            animateRowsCascade(incoming);
                         }
                         region.replaceWith(incoming);
                     });
@@ -575,93 +571,6 @@ function enableAutoSubmitSelects() {
                 select.form.submit();
             }
         });
-    });
-}
-
-// A cascata para no 12º item: dali em diante tudo entra junto com ele.
-// Sem o teto, numa tabela de 50 linhas a última esperava mais de 2
-// segundos — e quem está procurando algo lá embaixo esperava junto.
-const CASCADE_LIMIT = 12;
-
-// Faz as linhas de tabela aparecerem em cascata, uma logo após a outra.
-// root permite repetir só na região trocada pela busca em tempo real.
-function animateRowsCascade(root) {
-    (root || document).querySelectorAll(".content table tbody tr, [data-live-region] tbody tr").forEach(function (row, index) {
-        row.style.setProperty("--gs-i", Math.min(index, CASCADE_LIMIT));
-        row.classList.add("gs-row");
-    });
-}
-
-// O mesmo efeito, nos cartões do dashboard.
-function animateCards() {
-    document.querySelectorAll(".cards .card").forEach(function (card, index) {
-        card.style.setProperty("--gs-i", Math.min(index, CASCADE_LIMIT));
-        card.classList.add("gs-row");
-    });
-}
-
-// Efeito de "onda" (ripple) ao clicar em botões e links de ação —
-// delegado no document, então funciona em qualquer botão da aplicação,
-// mesmo os criados depois (dentro de modais, por exemplo).
-function enableClickRipple() {
-    document.addEventListener("click", function (event) {
-        const target = event.target.closest(
-            "button, .new-material-button, .save-button, .edit-material-button, .sidebar-logout, .pagination a"
-        );
-        if (!target || target.disabled) return;
-
-        const rect = target.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const ripple = document.createElement("span");
-        ripple.className = "gs-ripple";
-        ripple.style.width = ripple.style.height = size + "px";
-        ripple.style.left = (event.clientX - rect.left - size / 2) + "px";
-        ripple.style.top = (event.clientY - rect.top - size / 2) + "px";
-
-        if (getComputedStyle(target).position === "static") {
-            target.style.position = "relative";
-        }
-        target.style.overflow = "hidden";
-        target.appendChild(ripple);
-        ripple.addEventListener("animationend", function () { ripple.remove(); });
-    });
-}
-
-// Nos cartões do dashboard, os números sobem de 0 até o valor real em vez
-// de já aparecerem prontos.
-function animateCounters() {
-    document.querySelectorAll(".card strong").forEach(function (el) {
-        // O cartão com mais de um número fica de fora. O "Hoje" mostra
-        // entradas e saídas em <span>s separados, e reescrever o texto dele
-        // apagaria os spans, sobrando só o primeiro número.
-        if (el.children.length) return;
-
-        const originalText = el.textContent.trim();
-        const prefix = (originalText.match(/^[^\d]*/) || [""])[0];
-        const numberText = originalText.slice(prefix.length).trim();
-        const finalValue = parseFloat(numberText.replace(/\./g, "").replace(",", "."));
-        if (isNaN(finalValue)) return;
-
-        const decimalPlaces = numberText.includes(",") ? 2 : 0;
-        const duration = 900;
-        const start = performance.now();
-
-        function format(value) {
-            return prefix + value.toLocaleString("pt-BR", {
-                minimumFractionDigits: decimalPlaces,
-                maximumFractionDigits: decimalPlaces,
-            });
-        }
-
-        function step(now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = format(finalValue * eased);
-            if (progress < 1) requestAnimationFrame(step);
-        }
-
-        el.textContent = format(0);
-        requestAnimationFrame(step);
     });
 }
 
