@@ -21,11 +21,7 @@ body {
     font-weight: var(--weight-normal);
     line-height: var(--leading-normal);
     color: var(--color-text);
-    /* O gradiente radial clareia um pouco o canto de cima, para o fundo
-       quase preto não ficar chapado. */
     background: var(--color-bg);
-    background-image: var(--color-bg-gradient);
-    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
