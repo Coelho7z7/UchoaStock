@@ -1,38 +1,49 @@
-# UchôaStock: Sistema de Controle de Estoque em Go
+# UchôaStock
 
-UchôaStock é um sistema de controle de estoque de materiais de obra, desenvolvido para acompanhar o que entra, o que sai e o que está prestes a acabar, unindo um backend em Go a uma interface web leve e direta.
+[![CI](https://github.com/Coelho7z7/UchoaStock/actions/workflows/ci.yml/badge.svg)](https://github.com/Coelho7z7/UchoaStock/actions/workflows/ci.yml)
+![Go](https://img.shields.io/badge/Go_1.26-00ADD8?logo=go&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![Railway](https://img.shields.io/badge/Railway-0B0D0E?logo=railway&logoColor=white)
 
-## Overview
+Sistema de controle de estoque de materiais de obra da Uchôa Construções: o que entrou, o que saiu, o que está acabando e quem pediu o quê, obra por obra.
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/cafec4de-899a-4948-ad28-ea43471a1dfe" />
+Backend em Go puro (biblioteca padrão + `x/crypto` + driver SQLite), interface em HTML, CSS e JS embutida no binário, banco SQLite.
 
+<img src="docs/screenshots/dashboard.webp" alt="Dashboard do UchôaStock com o resumo do estoque da obra, os materiais acabando e as solicitações em aberto" width="100%" />
 
-Obras costumam perder tempo e material por falta de controle: ninguém sabe quanto cimento sobrou nem quando o vergalhão vai acabar. O UchôaStock resolve isso oferecendo um sistema centralizado onde é possível cadastrar materiais, acompanhar quantidades, registrar entradas e saídas, e ser avisado do que está prestes a acabar.
+<sub>Prints com dados fictícios.</sub>
 
-### Key Features
+## O problema
 
-* **Dashboard:** visão geral do estoque, com alerta dos materiais prestes a acabar
+Obra perde tempo e material por falta de controle: ninguém sabe quanto cimento sobrou nem quando o vergalhão vai acabar, e o pedido de material corre por mensagem e papel. O UchôaStock junta tudo isso num lugar só, com o saldo separado por obra e cada movimentação registrada.
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/db879c39-3f41-4fc3-9ce2-057df443b64a" />
+## Funcionalidades
 
+- **Obras:** cada obra tem o próprio saldo; obra concluída fica só para consulta.
+- **Materiais e estoque:** catálogo de materiais, entradas e saídas com observação, e aviso do que chegou ao limite mínimo.
+- **Solicitações de material:** quem está na obra pede, o gestor aprova ou rejeita e o almoxarife atende, total ou parcialmente, com histórico de cada etapa.
+- **Inventário:** contagem física com o saldo congelado, diferenças justificadas e ajuste aprovado.
+- **Patrimônio e fornecedores:** equipamentos com situação e transferências entre obras, e cadastro de fornecedores.
+- **Movimentações e relatórios:** histórico completo com filtros, exportação em CSV e consumo de materiais por período.
+- **Usuários e cargos:** seis cargos com permissão por ação (superadmin, admin, gestor, almoxarife, solicitante e auditor), cada um preso à própria obra.
 
-* **Materiais:** cadastro, edição e remoção de materiais de obra
+<p>
+  <img src="docs/screenshots/solicitacoes.webp" alt="Lista de solicitações de material com número, solicitante, situação e data" width="72%" />
+  <img src="docs/screenshots/estoque-celular.webp" alt="Tela de estoque no celular, com cada material num cartão" width="25%" />
+</p>
 
-* **Controle de Estoque:** registro de entradas e saídas por material
+## Como foi feito
 
-* **Movimentações:** histórico completo de entradas, saídas e alterações
+- **Camadas com direção única:** handlers HTTP em `web/` nunca escrevem SQL; toda regra de negócio e todo SQL ficam em `services/`.
+- **Estoque consistente:** alterar o saldo e registrar a movimentação acontecem na mesma transação, e o saldo nunca fica negativo.
+- **Segurança:** senhas com bcrypt, sessão validada pelo hash do token no banco, proteção contra CSRF com `http.CrossOriginProtection`, logout por POST, cabeçalhos de segurança e limite de tentativas de login.
+- **Autorização no servidor:** a tela só esconde botões; todo POST confere a permissão e a obra de novo.
+- **Testes:** 148 testes cobrindo regras de estoque, solicitações, inventário, isolamento entre obras, permissões e migrações. O CI roda `gofmt`, `go vet`, `go build` e `go test` em todo push e pull request.
+- **Interface sem framework:** templates com `html/template`, CSS com design system de tokens, mobile-first, usável de luva na obra (área de toque mínima de 44px).
 
-* **Login e Permissões:** autenticação de usuários e controle de acesso
+<img src="docs/screenshots/login.webp" alt="Tela de login com o lado de apresentação desenhado como uma prancha de projeto" width="100%" />
 
-## Architecture
-
-O UchôaStock é organizado em módulos:
-
-1. **Backend (Go):** lógica de negócio, rotas, autenticação e regras do sistema
-
-2. **Frontend (HTML/CSS/JS):** interface web e interações do sistema
-
-3. **Banco de Dados (SQLite):** persistência dos dados do sistema
+## Estrutura
 
 ```
 backend/
@@ -44,22 +55,33 @@ backend/
   utils/      validação de entrada
 frontend/
   templates/  layouts/, partials/ e pages/ (HTML)
-  static/     css/, js/ e images/
+  static/     css/, js/, fontes e imagens
 ```
 
 HTML, CSS e JS são embutidos no binário: depois de alterar algum deles, reinicie o servidor.
 
-## Requirements
+## Como executar
 
-* Go 1.26+
+Requer Go 1.26 ou mais novo.
 
-* SQLite
+```bash
+go run ./backend/cmd
+```
 
-* Navegador web atualizado para acessar a interface
+Depois, acesse `http://localhost:8080`. Para usar outra porta, defina a variável `PORT`. No Railway, a aplicação usa a porta da variável `PORT` do ambiente e o banco fica no caminho de `DB_PATH`.
 
-## Usuários de teste
+Para conferir o projeto como o CI confere:
 
-As contas padrão são criadas automaticamente na inicialização, pelo seed, quando ainda não existem. As senhas **não** ficam no código nem neste arquivo: cada uma vem de uma variável de ambiente.
+```bash
+gofmt -l .
+go vet ./...
+go build ./...
+go test ./...
+```
+
+### Usuários de teste
+
+As contas padrão são criadas na inicialização, quando ainda não existem. As senhas **não** ficam no código nem neste arquivo: cada uma vem de uma variável de ambiente.
 
 | Conta | Email | Role | Variável de ambiente da senha |
 |---|---|---|---|
@@ -71,61 +93,15 @@ As contas padrão são criadas automaticamente na inicialização, pelo seed, qu
 | Auditor | `example@gmail.com` | `auditor` | `SEED_AUDITOR_PASSWORD` |
 | Usuário (somente leitura) | `example@gmail.com` | `basico` | `SEED_USUARIO_PASSWORD` |
 
-Os cargos disponíveis são Administrador (`admin`), Gestor (`gestor`), Almoxarife (`almoxarife`), Solicitante (`solicitante`) e Auditor (`auditor`). O que cada um pode fazer está em `backend/web/permissions.go` e no `INFORMACOES.MD`. A conta `usuario@gmail.com` é de demonstração: vê as telas, mas não altera nada. Bancos antigos são migrados sozinhos na inicialização: `gerente` vira `gestor` e `basico` vira `solicitante` (menos a conta de demonstração).
+O que cada cargo pode fazer está em `backend/web/permissions.go` e no `INFORMACOES.MD`. Se a variável de uma conta não estiver definida, **a conta não é criada**, e o log de inicialização diz qual variável falta. Nenhuma senha é escrita no log.
 
-Se a variável de uma conta não estiver definida, **a conta não é criada**, e o log de inicialização diz qual variável falta. Nenhuma senha é escrita no log.
-
-Cada pessoa troca a própria senha em **Minha senha**, no rodapé da barra lateral (é pedida a senha atual). Para trocar a senha de uma conta pela linha de comando:
+Cada pessoa troca a própria senha em **Minha senha**, no rodapé da barra lateral. Pela linha de comando:
 
 ```bash
 go run ./backend/cmd reset-password <email> <nova-senha>
 ```
 
 Trocar a senha encerra as sessões abertas daquela conta em outros aparelhos.
-
-## Como executar
-
-```bash
-go run ./backend/cmd
-```
-
-Depois, acesse `http://localhost:8080` no navegador.
-
-Para usar outra porta local, defina a variável `PORT` antes de iniciar o servidor.
-
-No Railway, a aplicação utiliza automaticamente a porta fornecida pela variável `PORT` do ambiente.
-
-### Rotas principais
-
-* `/` — Login
-
-* `/login` — Autenticação
-
-* `/logout` — Encerramento da sessão
-
-* `/dashboard` — Dashboard
-
-* `/materiais` — Cadastro e listagem de materiais
-
-* `/alterar-material` — Alteração e remoção de materiais
-
-* `/estoque` — Entradas e saídas de estoque
-
-* `/fornecedores` — Cadastro de fornecedores
-
-* `/inventarios` — Inventário: contagem física, diferenças e ajuste aprovado
-
-* `/movimentacoes` — Histórico de movimentações
-
-* `/solicitacoes` — Solicitações de material: lista com filtro e busca
-
-* `/solicitacoes/nova` — Nova solicitação (materiais e quantidades)
-
-* `/solicitacoes/{id}` — Detalhe da solicitação: aprovar, rejeitar, atender e cancelar
-
-* `/usuarios` — Administração de usuários
-
-* `/minha-senha` — Troca da própria senha (qualquer pessoa logada)
 
 ## Autor
 
