@@ -46,6 +46,18 @@ var demoPages = []demoPage{
 	{Route: "/minha-senha", Template: "my_password", Data: "my_password"},
 }
 
+// pagesHeaders é o _headers do Cloudflare Pages, com o mesmo cache do
+// backend/web/render.go: CSS e JS sempre entram com ?v=<hash>, então podem
+// ficar um ano em cache, e as fontes nunca mudam de conteúdo sem mudar de
+// nome. Sem isso o Pages manda conferir tudo a cada tela, e a fonte
+// "piscava" enquanto o navegador esperava a resposta.
+const pagesHeaders = `/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+`
+
 // notFoundPage vira o 404.html, que o Cloudflare Pages mostra para
 // qualquer endereço que não existe na demonstração.
 var notFoundPage = demoPage{Route: "/404.html", Template: "not_found", Data: "not_found"}
@@ -61,6 +73,10 @@ func build(templates, static, demoFiles fs.FS, outDir string) error {
 	}
 	if err := copyTree(mustSub(demoFiles, "static"), filepath.Join(outDir, "demo")); err != nil {
 		return fmt.Errorf("arquivos da demonstração: %w", err)
+	}
+
+	if err := writeFile(filepath.Join(outDir, "_headers"), []byte(pagesHeaders)); err != nil {
+		return err
 	}
 
 	pages, err := loadDemoTemplates(templates, staticVersions(static))
