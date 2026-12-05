@@ -9,6 +9,8 @@ Sistema de controle de estoque de materiais de obra da Uchôa Construções: o q
 
 Backend em Go puro (biblioteca padrão + `x/crypto` + driver SQLite), interface em HTML, CSS e JS embutida no binário, banco SQLite.
 
+**[Ver a demonstração](https://uchoastock.pages.dev)**: as telas de verdade com dados fictícios, sem precisar de conta.
+
 <img src="docs/screenshots/dashboard.webp" alt="Dashboard do UchôaStock com o resumo do estoque da obra, os materiais acabando e as solicitações em aberto" width="100%" />
 
 <sub>Prints com dados fictícios.</sub>
@@ -102,6 +104,23 @@ go run ./backend/cmd reset-password <email> <nova-senha>
 ```
 
 Trocar a senha encerra as sessões abertas daquela conta em outros aparelhos.
+
+## Demonstração
+
+A pasta `demo/` gera uma versão estática do sistema para mostrar sem servidor nem banco. Ela usa os mesmos templates e o mesmo CSS do sistema, preenchidos com os dados fictícios de `demo/data/`, e salva uma página por rota (`/dashboard`, `/materiais`, `/solicitacoes`...). Na demonstração o login entra com qualquer e-mail e senha, e os formulários avisam que nada é salvo.
+
+```bash
+go run ./demo          # gera o site em demo/dist
+```
+
+O sistema de verdade não muda: continua no Railway, com o banco SQLite.
+
+A cada push na `main` que mexa em `frontend/` ou `demo/`, o workflow `demo.yml` testa, gera e publica o site no Cloudflare Pages. Para isso, o repositório precisa destes segredos, em *Settings → Secrets and variables → Actions*:
+
+- `CLOUDFLARE_API_TOKEN`: um token criado em *Cloudflare → My Profile → API Tokens*, com a permissão **Cloudflare Pages: Edit**.
+- `CLOUDFLARE_ACCOUNT_ID`: o ID da conta, que aparece na lateral do painel do Cloudflare.
+
+Se um template passar a usar um campo novo, acrescente o campo nos dados de `demo/data/`. O `TestBuildDemo` gera a demonstração inteira no CI e quebra se alguma tela não renderizar.
 
 ## Autor
 

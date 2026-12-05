@@ -1,0 +1,23 @@
+{
+  "GeneratedAt": "05/12/2026 às 08:42",
+  "Summary": {"TotalMaterials": 148, "EmptyStock": 4, "LowStock": 11, "TodayEntries": 7, "TodayExits": 12, "TotalMovements": 2384},
+  "LowStock": [
+    {"Name": "Cimento CP-II 50kg", "SiteName": "Residencial Jatiúca", "StockStatus": "low", "FormattedQuantity": "8", "Unit": "sc", "LastUser": "Rafael Martins", "FormattedType": "Saída", "FormattedDate": "04/12"},
+    {"Name": "Vergalhão CA-50 10mm", "SiteName": "Residencial Jatiúca", "StockStatus": "empty", "FormattedQuantity": "0", "Unit": "br", "LastUser": "Juliana Castro", "FormattedType": "Saída", "FormattedDate": "03/12"},
+    {"Name": "Argamassa AC-III 20kg", "SiteName": "Residencial Jatiúca", "StockStatus": "low", "FormattedQuantity": "6", "Unit": "sc", "LastUser": "Rafael Martins", "FormattedType": "Saída", "FormattedDate": "02/12"},
+    {"Name": "Tubo PVC 100mm", "SiteName": "Residencial Jatiúca", "StockStatus": "low", "FormattedQuantity": "4,5", "Unit": "m", "LastUser": "", "FormattedType": "", "FormattedDate": ""}
+  ],
+  "LowStockExtra": 7,
+  "Activities": [
+    {"Type": "ENTRADA", "Material": "Areia média lavada", "FormattedQuantity": "12", "Unit": "m³", "FormattedDate": "05/12", "FormattedTime": "08:31"},
+    {"Type": "SAIDA", "Material": "Cimento CP-II 50kg", "FormattedQuantity": "20", "Unit": "sc", "FormattedDate": "05/12", "FormattedTime": "08:12"},
+    {"Type": "SAIDA", "Material": "Bloco cerâmico 9x19x19", "FormattedQuantity": "640", "Unit": "un", "FormattedDate": "04/12", "FormattedTime": "16:47"},
+    {"Type": "AJUSTE", "Material": "Brita 1", "FormattedQuantity": "2", "Unit": "m³", "FormattedDate": "04/12", "FormattedTime": "15:05"},
+    {"Type": "ATUALIZACAO", "Material": "Tubo PVC 100mm", "FormattedQuantity": "", "Unit": "", "FormattedDate": "04/12", "FormattedTime": "11:20"}
+  ],
+  "OpenRequests": [
+    {"ID": 128, "SiteName": "Residencial Jatiúca", "RequesterName": "Carlos Lima", "Status": "PENDENTE", "FormattedStatus": "Pendente", "CreatedDate": "05/12/2026"},
+    {"ID": 126, "SiteName": "Residencial Jatiúca", "RequesterName": "Fernanda Oliveira", "Status": "APROVADA", "FormattedStatus": "Aprovada", "CreatedDate": "04/12/2026"},
+    {"ID": 121, "SiteName": "Residencial Jatiúca", "RequesterName": "Carlos Lima", "Status": "PARCIAL", "FormattedStatus": "Parcial", "CreatedDate": "02/12/2026"}
+  ]
+}

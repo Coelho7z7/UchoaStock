@@ -1,0 +1,59 @@
+{
+ "Assets": [
+  {
+   "ID": 31,
+   "Number": "PAT-0031",
+   "Name": "Betoneira 400L",
+   "Description": "Motor 2cv, revisada em out/2026",
+   "SiteName": "Residencial Jatiúca",
+   "Status": "EM_USO",
+   "FormattedStatus": "Em uso"
+  },
+  {
+   "ID": 30,
+   "Number": "PAT-0030",
+   "Name": "Andaime tubular (lote 20 peças)",
+   "Description": "",
+   "SiteName": "Residencial Jatiúca",
+   "Status": "EM_USO",
+   "FormattedStatus": "Em uso"
+  },
+  {
+   "ID": 27,
+   "Number": "PAT-0027",
+   "Name": "Serra circular de bancada",
+   "Description": "Aguardando troca do disco",
+   "SiteName": "Residencial Jatiúca",
+   "Status": "MANUTENCAO",
+   "FormattedStatus": "Em manutenção"
+  },
+  {
+   "ID": 22,
+   "Number": "PAT-0022",
+   "Name": "Compactador de solo",
+   "Description": "",
+   "SiteName": "Residencial Jatiúca",
+   "Status": "EM_USO",
+   "FormattedStatus": "Em uso"
+  }
+ ],
+ "CanCreate": true,
+ "Status": "",
+ "StatusAll": "todos",
+ "Search": "",
+ "Statuses": [
+  {
+   "Value": "",
+   "Label": "Em uso e manutenção"
+  },
+  {
+   "Value": "EM_USO",
+   "Label": "Em uso"
+  },
+  {
+   "Value": "MANUTENCAO",
+   "Label": "Em manutenção"
+  }
+ ],
+ "Form": null
+}

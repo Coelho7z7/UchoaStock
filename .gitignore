@@ -45,3 +45,6 @@ tmp/
 
 # Configuração pessoal do Claude Code (as skills do projeto são versionadas)
 .claude/settings.local.json
+
+# Site estático gerado pela demonstração (go run ./demo)
+demo/dist/

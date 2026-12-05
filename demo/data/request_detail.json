@@ -1,0 +1,88 @@
+{
+ "Request": {
+  "ID": 128,
+  "SiteName": "Residencial Jatiúca",
+  "RequesterName": "Carlos Lima",
+  "Note": "Concretagem da laje do 3º pavimento",
+  "Status": "PENDENTE",
+  "FormattedStatus": "Pendente",
+  "CreatedAt": "05/12/2026 às 07:48",
+  "UpdatedAt": "05/12/2026 às 07:48",
+  "ApprovedByName": "",
+  "ApprovedAt": "",
+  "RejectionReason": "",
+  "Items": [
+   {
+    "ID": 1,
+    "MaterialName": "Cimento CP-II 50kg",
+    "Unit": "sc",
+    "FormattedRequested": "40",
+    "FormattedFulfilled": "0",
+    "FormattedMissing": "40",
+    "FormattedBalance": "8",
+    "LowBalance": true,
+    "MaterialActive": true,
+    "Complete": false,
+    "SuggestedDelivery": "8"
+   },
+   {
+    "ID": 2,
+    "MaterialName": "Areia média lavada",
+    "Unit": "m³",
+    "FormattedRequested": "6",
+    "FormattedFulfilled": "0",
+    "FormattedMissing": "6",
+    "FormattedBalance": "34",
+    "LowBalance": false,
+    "MaterialActive": true,
+    "Complete": false,
+    "SuggestedDelivery": "6"
+   },
+   {
+    "ID": 3,
+    "MaterialName": "Brita 1",
+    "Unit": "m³",
+    "FormattedRequested": "4",
+    "FormattedFulfilled": "0",
+    "FormattedMissing": "4",
+    "FormattedBalance": "18",
+    "LowBalance": false,
+    "MaterialActive": true,
+    "Complete": false,
+    "SuggestedDelivery": "4"
+   },
+   {
+    "ID": 4,
+    "MaterialName": "Vergalhão CA-50 10mm",
+    "Unit": "br",
+    "FormattedRequested": "30",
+    "FormattedFulfilled": "0",
+    "FormattedMissing": "30",
+    "FormattedBalance": "0",
+    "LowBalance": true,
+    "MaterialActive": true,
+    "Complete": false,
+    "SuggestedDelivery": "0"
+   }
+  ],
+  "Events": [
+   {
+    "Action": "CRIADA",
+    "FormattedAction": "criou a solicitação",
+    "UserName": "Carlos Lima",
+    "CreatedAt": "05/12/2026 às 07:48",
+    "Detail": "4 materiais"
+   }
+  ]
+ },
+ "Buttons": {
+  "Approve": true,
+  "Reject": true,
+  "Cancel": true,
+  "Serve": false,
+  "SiteBlocked": ""
+ },
+ "Deliveries": {},
+ "RejectOpen": false,
+ "RejectReason": ""
+}
