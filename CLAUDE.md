@@ -218,11 +218,21 @@ espaço, tamanho de fonte e raio saem sempre de `var(--token)`, definidos em
 
 ### ⚠️ O UchôaStock é um sistema de TEMA ESCURO
 
-Fundo quase preto azulado (`#080D18`) com gradiente radial, cartões em
-azul-ardósia (`#111A2B`), sidebar `#0B1220` e texto claro (`#E5EDF8`).
-**Não converta para tema claro.** As cores semânticas seguem a lógica de
-tema escuro: o texto é o tom claro (`#9FE3B0`, `#FCA5A5`, `#FBBF62`) e o
-fundo é a mesma cor translúcida sobre a superfície.
+Fundo grafite chapado (`#0C1015`), cartões e painéis um tom acima
+(`#12171E`), separados por bordas finas (`#212934`), e texto claro
+(`#E6EAF0`). Sem degradê, brilho nem sombra em cartão: sombra só no que
+flutua (menu suspenso, modal, toast). Fonte IBM Plex Sans, auto-hospedada.
+**Não converta para tema claro.** A paleta fica nas cores da Uchôa: o azul
+da marca e os cinzas. Os selos e avisos usam só três papéis: azul
+(`#8AC7FF`) para o que pede atenção ou está em andamento, cinza (`#C3CAD4`)
+para o que está certo ou encerrado, e vermelho (`#F2A19A`) só para erro,
+material que acabou e ação que apaga. Não traga verde, amarelo nem
+dourado de volta. O texto do selo é o tom claro e o fundo é a mesma cor
+bem translúcida sobre a superfície.
+
+Animação só responde a uma ação da pessoa (abrir modal, enviar, destacar a
+linha que mudou). Nada de entrada em cascata, número que sobe ou efeito de
+hover que mexe o elemento. Rótulos em caixa normal, nunca em maiúsculas.
 
 Links e destaques usam `--color-brand-light` (`#8AC7FF`), não
 `--color-brand` — o azul cheio da marca só serve como preenchimento de

@@ -44,52 +44,22 @@ body.mobile-menu-open .sidebar {
     visibility: visible;
 }
 
-/* Com a gaveta abrindo, os itens do menu chegam um atrás do outro,
-   acompanhando o painel. Só no celular (ver tokens.css, breakpoints):
-   no tablet em diante a barra é fixa e não "abre". backwards (e não both) de propósito: terminada a
-   animação, nada dela fica valendo no item. */
-@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-
-    body.mobile-menu-open .sidebar nav a {
-        animation: gs-drawer-item-in var(--duration-slow) var(--ease-emphasized) backwards;
-        animation-delay: calc(80ms + var(--nav-i, 8) * 30ms);
-    }
-
-    .sidebar nav a:nth-child(1) { --nav-i: 0; }
-    .sidebar nav a:nth-child(2) { --nav-i: 1; }
-    .sidebar nav a:nth-child(3) { --nav-i: 2; }
-    .sidebar nav a:nth-child(4) { --nav-i: 3; }
-    .sidebar nav a:nth-child(5) { --nav-i: 4; }
-    .sidebar nav a:nth-child(6) { --nav-i: 5; }
-    .sidebar nav a:nth-child(7) { --nav-i: 6; }
-    .sidebar nav a:nth-child(8) { --nav-i: 7; }
-}
-
-@keyframes gs-drawer-item-in {
-    from {
-        opacity: 0;
-        transform: translateX(-12px);
-    }
-}
-
 /* ---------- Marca ----------
-   Mesmo arranjo do login: a logo à esquerda e, ao lado, o nome com
-   uma linha de apoio embaixo. Uma linha fina separa a marca do menu
-   (antes era uma pílula com borda, apertada e diferente do login). */
+   A logo pequena e o nome ao lado, com a linha de apoio embaixo. Fica
+   discreta: quem está no sistema já sabe onde está. */
 
 .logo {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    margin-bottom: var(--space-5);
-    padding: 0 var(--space-2) var(--space-5);
+    margin-bottom: var(--space-6);
+    padding: 0 var(--space-3);
     font-size: var(--text-base);
     line-height: var(--leading-tight);
-    border-bottom: 1px solid var(--color-border-dark);
 }
 
 .logo-image {
-    height: 40px;
+    height: 28px;
     width: auto;
     flex: 0 0 auto;
 }
@@ -101,8 +71,8 @@ body.mobile-menu-open .sidebar {
 }
 
 .logo-text strong {
-    font-size: var(--text-lg);
-    font-weight: var(--weight-bold);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-tight);
     color: var(--color-text-invert);
     white-space: nowrap;
@@ -121,46 +91,28 @@ body.mobile-menu-open .sidebar {
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-half);
 }
 
 .sidebar nav a {
     position: relative;
-    overflow: hidden;
     display: flex;
     align-items: center;
     gap: var(--space-3);
     min-height: var(--touch-target);
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-3);
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
-    color: var(--color-text-sidebar);
-    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    border-radius: var(--radius-sm);
     text-decoration: none;
-    transition: background var(--duration-base) var(--ease-out),
-        color var(--duration-base) var(--ease-out),
-        box-shadow var(--duration-base) var(--ease-out),
-        transform var(--duration-base) var(--ease-out);
+    transition: background var(--duration-fast) ease,
+        color var(--duration-fast) ease;
 }
 
 .sidebar nav a .nav-icon {
-    transition: color var(--duration-base) var(--ease-out),
-        transform var(--duration-base) var(--ease-spring);
-}
-
-/* Ao passar o mouse, um brilho atravessa o item e ele anda um pouco
-   para a direita. */
-.sidebar nav a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(100deg,
-            transparent 15%,
-            var(--color-white-8) 50%,
-            transparent 85%);
-    transform: translateX(-120%);
+    color: var(--color-text-subtle);
+    transition: color var(--duration-fast) ease;
 }
 
 /* Contadores do item "Solicitações". O primeiro é empurrado para a
@@ -170,10 +122,12 @@ body.mobile-menu-open .sidebar {
     align-items: center;
     justify-content: center;
     min-width: var(--space-5);
-    padding: 0 var(--space-2);
+    padding: 0 var(--space-1);
     font-size: var(--text-xs);
-    font-weight: var(--weight-bold);
-    border-radius: var(--radius-full);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 20px;
+    border-radius: var(--radius-sm);
 }
 
 .nav-badge:first-of-type {
@@ -186,78 +140,36 @@ body.mobile-menu-open .sidebar {
 }
 
 .nav-badge-serve {
-    color: var(--color-info-text);
-    background: var(--color-info-tint);
+    color: var(--color-text-muted);
+    background: var(--color-surface-alt);
 }
 
 .sidebar nav a:hover {
-    color: var(--color-text-invert);
+    color: var(--color-text);
     background: var(--color-sidebar-hover);
     text-decoration: none;
-    box-shadow: inset 0 0 0 1px var(--color-brand-border);
 }
 
-/* O empurrão, o brilho que atravessa e o ícone que cresce só onde há
-   mouse de verdade. No celular o toque deixava o item "preso" no estado
-   de hover, deslocado para a direita, até tocar em outro lugar. */
-@media (hover: hover) {
-
-    .sidebar nav a:hover {
-        transform: translateX(3px);
-    }
-
-    .sidebar nav a:hover .nav-icon {
-        transform: scale(1.1);
-    }
-
-    .sidebar nav a:hover::after {
-        opacity: 1;
-        animation: gs-nav-sheen 650ms ease both;
-    }
-}
-
-@keyframes gs-nav-sheen {
-    to {
-        transform: translateX(120%);
-    }
+.sidebar nav a:hover .nav-icon {
+    color: var(--color-text-muted);
 }
 
 /* Página atual: barrinha na lateral, fundo e texto mais forte. São três
    sinais juntos para dar para ver de relance, sem depender só da cor. */
 .sidebar nav a.tab-active {
     color: var(--color-text-invert);
-    background: linear-gradient(90deg, var(--color-brand-tint), transparent), var(--color-brand-tint);
-    box-shadow: inset 0 0 0 1px var(--color-brand-border);
+    background: var(--color-surface-alt);
     font-weight: var(--weight-semibold);
 }
 
 .sidebar nav a.tab-active::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: 50%;
-    width: 3px;
-    height: 22px;
-    margin-top: -11px;
+    left: calc(-1 * var(--space-3));
+    top: var(--space-2);
+    bottom: var(--space-2);
+    width: 2px;
     background: var(--color-brand-soft);
-    border-radius: 0 var(--radius-full) var(--radius-full) 0;
-    box-shadow: 0 0 10px var(--color-brand-glow);
-}
-
-/* A barrinha da página ativa cresce do centro quando a tela abre: um
-   sinal discreto de "você chegou aqui". */
-@media (prefers-reduced-motion: no-preference) {
-
-    .sidebar nav a.tab-active::before {
-        animation: gs-nav-indicator-in var(--duration-slow) var(--ease-spring) 120ms backwards;
-    }
-}
-
-@keyframes gs-nav-indicator-in {
-    from {
-        transform: scaleY(0);
-        opacity: 0;
-    }
 }
 
 .sidebar nav a.tab-active .nav-icon {
@@ -280,28 +192,27 @@ body.mobile-menu-open .sidebar {
 .sidebar-footer {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-half);
     margin-top: auto;
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border-dark);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
 }
 
-/* "Sair" é discreto de propósito, para não disputar atenção com os
-   botões de ação das telas. O vermelho só aparece no hover, avisando que
-   ali se sai do sistema. "Minha senha" tem o mesmo formato, mas o hover
-   é azul, porque não é uma saída. */
+/* "Sair" e "Minha senha" têm o formato dos itens do menu, só que mais
+   apagados, para não disputar atenção com os botões de ação das telas.
+   O vermelho do "Sair" só aparece no hover, avisando que ali se sai do
+   sistema. */
 .sidebar-logout,
 .sidebar-account {
     display: flex;
     align-items: center;
     gap: var(--space-3);
     min-height: var(--touch-target);
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-3);
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
-    color: var(--color-text-sidebar);
-    border: 1px solid var(--color-border-dark);
-    border-radius: var(--radius-md);
+    color: var(--color-text-subtle);
+    border-radius: var(--radius-sm);
     text-decoration: none;
     transition: background var(--duration-fast) ease,
         color var(--duration-fast) ease,
@@ -309,23 +220,28 @@ body.mobile-menu-open .sidebar {
 }
 
 /* "Sair" é um <button> dentro de um formulário (logout por POST): ocupa
-   a largura toda, como o link "Minha senha" ao lado. */
+   a largura toda, como o link "Minha senha" ao lado, e sem o fundo e a
+   borda que o navegador dá a todo botão. */
 .sidebar-logout {
     width: 100%;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
 }
 
 .sidebar-logout:hover {
     color: var(--color-danger-text);
     background: var(--color-danger-tint);
-    border-color: var(--color-danger-solid);
     text-decoration: none;
 }
 
 .sidebar-account:hover,
 .sidebar-account.tab-active {
-    color: var(--color-brand-light);
-    background: var(--color-brand-tint);
-    border-color: var(--color-brand-border);
+    color: var(--color-text);
+    background: var(--color-sidebar-hover);
     text-decoration: none;
 }
 
@@ -336,8 +252,6 @@ body.mobile-menu-open .sidebar {
     inset: 0;
     z-index: var(--z-overlay);
     background: var(--color-overlay);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -371,41 +285,6 @@ body.mobile-menu-open {
     background: transparent;
 }
 
-/* ---------- Entrada da página ----------
-   Cada bloco do conteúdo (cabeçalho, abas, filtro, avisos, tabela) sobe
-   um pouco depois do anterior. Só CSS: começa na primeira pintura, sem
-   esperar o JS e sem a piscada de "aparece, some, volta" que a versão em
-   JS tinha.
-
-   fill-mode backwards: durante a espera o bloco fica no quadro inicial
-   (invisível) e, terminada a animação, ela não deixa transform nenhum
-   valendo. Com forwards/both o bloco guardaria um transform e prenderia
-   os position: fixed de dentro (o mesmo problema do .main-content).
-   Os modais ficam de fora: eles têm a própria entrada, a cada abertura. */
-@media (prefers-reduced-motion: no-preference) {
-
-    .content > :not(.modal-create):not(.modal-edit),
-    .access-denied-card {
-        animation: gs-page-block-in var(--duration-slower) var(--ease-emphasized) backwards;
-        animation-delay: calc(var(--block-i, 6) * var(--stagger-step));
-    }
-
-    .content > :nth-child(1) { --block-i: 0; }
-    .content > :nth-child(2) { --block-i: 1; }
-    .content > :nth-child(3) { --block-i: 2; }
-    .content > :nth-child(4) { --block-i: 3; }
-    .content > :nth-child(5) { --block-i: 4; }
-    .content > :nth-child(6) { --block-i: 5; }
-    .access-denied-card { --block-i: 0; }
-}
-
-@keyframes gs-page-block-in {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-}
-
 /* Topbar */
 
 .topbar {
@@ -419,24 +298,22 @@ body.mobile-menu-open {
     min-height: var(--topbar-height);
     padding: var(--space-3) var(--space-4);
     background: var(--color-topbar);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
     border-bottom: 1px solid var(--color-border);
     transition: box-shadow var(--duration-slow) var(--ease-out),
         border-color var(--duration-slow) var(--ease-out);
 }
 
-/* Página rolada (o app.js liga .gs-scrolled no body): a topbar ganha
-   sombra e borda mais firme, mostrando que o conteúdo passa por baixo. */
+/* Página rolada (o app.js liga .gs-scrolled no body): a borda da topbar
+   fica mais firme, mostrando que o conteúdo passa por baixo. */
 body.gs-scrolled .topbar {
     border-bottom-color: var(--color-border-strong);
-    box-shadow: var(--shadow-topbar);
 }
 
 .topbar h2 {
     flex: 1;
     min-width: 0;
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -451,9 +328,9 @@ body.gs-scrolled .topbar {
     height: var(--touch-target);
     flex: 0 0 var(--touch-target);
     color: var(--color-text);
-    background: var(--color-surface-alt);
+    background: transparent;
     border: 1px solid var(--color-border-input);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     -webkit-tap-highlight-color: transparent;
     transition: background var(--duration-fast) ease;
 }
@@ -496,37 +373,21 @@ body.gs-scrolled .topbar {
     display: inline-flex;
     align-items: center;
     margin-top: var(--space-half);
-    padding: var(--space-px) var(--space-2);
     font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
-    border-radius: var(--radius-full);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-subtle);
     white-space: nowrap;
 }
 
+/* O cargo é só texto de apoio, igual para todos: cor diferente para cada
+   cargo não dizia nada que o nome já não diga. */
 .user-role-superadmin,
-.user-role-admin {
-    color: var(--color-info-text);
-    background: var(--color-info-tint);
-}
-
-.user-role-manager {
-    color: var(--color-warning-text);
-    background: var(--color-warning-tint);
-}
-
-.user-role-user {
-    color: var(--color-text-muted);
-    background: var(--color-surface-alt);
-}
-
-.user-role-storekeeper {
-    color: var(--color-success-text);
-    background: var(--color-success-tint);
-}
-
+.user-role-admin,
+.user-role-manager,
+.user-role-user,
+.user-role-storekeeper,
 .user-role-auditor {
-    color: var(--color-brand-light);
-    background: var(--color-surface-alt);
+    color: var(--color-text-subtle);
 }
 
 /* Seletor de obra. No celular ele não cabe na mesma linha do título e do
@@ -543,11 +404,9 @@ body.gs-scrolled .topbar {
 }
 
 .site-switcher-label {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-subtle);
 }
 
 .site-switcher select,
@@ -559,7 +418,7 @@ body.gs-scrolled .topbar {
 .site-switcher select,
 .site-switcher .gs-combobox-button {
     font-size: var(--text-sm);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-medium);
 }
 
 /* Área de conteúdo */
@@ -573,11 +432,9 @@ body.gs-scrolled .topbar {
 .eyebrow {
     display: block;
     margin-bottom: var(--space-1);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-bold);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
-    color: var(--color-brand-light);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-subtle);
 }
 
 /* ============================================================
@@ -613,8 +470,7 @@ body.gs-scrolled .topbar {
         padding: var(--space-2) var(--space-3);
         background: var(--color-surface);
         border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-sm);
+        border-radius: var(--radius-lg);
     }
 
     /* O valor fica todo junto à direita (flex-end) e o rótulo é
@@ -640,11 +496,9 @@ body.gs-scrolled .topbar {
         flex: 0 0 auto;
         margin-right: auto;
         padding-right: var(--space-2);
-        font-size: var(--text-xs);
-        font-weight: var(--weight-semibold);
-        text-transform: uppercase;
-        letter-spacing: var(--tracking-wide);
-        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-normal);
+        color: var(--color-text-subtle);
         text-align: left;
     }
 
@@ -688,7 +542,7 @@ body.gs-scrolled .topbar {
     .sidebar {
         position: fixed;
         width: var(--sidebar-width);
-        padding: var(--space-6) var(--space-5) var(--space-5);
+        padding: var(--space-5) var(--space-4) var(--space-4);
         transform: none;
         visibility: visible;
         box-shadow: none;
@@ -711,8 +565,8 @@ body.gs-scrolled .topbar {
 
     .topbar {
         flex-wrap: nowrap;
-        min-height: 70px;
-        padding: var(--space-3) var(--space-6);
+        min-height: var(--topbar-height);
+        padding: var(--space-2) var(--space-6);
     }
 
     .site-switcher {
@@ -723,7 +577,7 @@ body.gs-scrolled .topbar {
     /* O título grande fica no .page-hero; o da topbar só diz onde a
        pessoa está. */
     .topbar h2 {
-        font-size: var(--text-lg);
+        font-size: var(--text-base);
     }
 
     .content {

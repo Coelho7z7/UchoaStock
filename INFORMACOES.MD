@@ -103,7 +103,7 @@ static/css/  (design system — a ordem dos <link> importa, é cascata)
 - layout.css — sidebar, topbar, conteúdo, navegação mobile
 - pages.css — o específico de cada tela
 - login.css — tela de login (só ela carrega)
-- fonts/ — Inter auto-hospedada (.woff2)
+- fonts/ — IBM Plex Sans auto-hospedada (.woff2)
 
 Telas internas: tokens, base, components, layout, pages
 Login:          tokens, base, components, login
