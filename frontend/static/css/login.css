@@ -1,8 +1,8 @@
 /* Tela de login.
 
    Dois lados. O da apresentação imita uma prancha de projeto: malha
-   quadriculada fina, a margem da folha e o carimbo de identificação no
-   canto, como nos desenhos que circulam na obra. É o único lugar do
+   quadriculada fina e a margem da folha, como nos desenhos que circulam
+   na obra. É o único lugar do
    sistema com esse desenho; as telas internas são sóbrias de propósito.
    O lado do formulário fica direto no fundo, sem cartão.
 
@@ -64,10 +64,9 @@
     color: var(--color-text-invert);
 }
 
-/* A frase e o carimbo só aparecem quando a prancha ganha a metade da
-   tela (900px, mais abaixo). */
-.login-statement,
-.login-title-block {
+/* A frase só aparece quando a prancha ganha a metade da tela (900px,
+   mais abaixo). */
+.login-statement {
     display: none;
 }
 
@@ -92,36 +91,6 @@
     font-size: var(--text-lg);
     line-height: var(--leading-normal);
     color: var(--color-text-muted);
-}
-
-/* O carimbo: uma tabela de três linhas encostada no canto de baixo, com
-   o rótulo pequeno em cima do valor em cada célula. */
-.login-title-block {
-    position: relative;
-    align-self: flex-end;
-    width: min(100%, 360px);
-    margin: 0;
-    font-size: var(--text-sm);
-    background: var(--color-bg);
-    border: 1px solid var(--color-border-strong);
-}
-
-.login-title-block div {
-    padding: var(--space-2) var(--space-3);
-}
-
-.login-title-block div + div {
-    border-top: 1px solid var(--color-border-strong);
-}
-
-.login-title-block dt {
-    font-size: var(--text-xs);
-    color: var(--color-text-subtle);
-}
-
-.login-title-block dd {
-    margin: 0;
-    color: var(--color-text);
 }
 
 /* ---------- Formulário ---------- */
@@ -254,7 +223,7 @@
 }
 
 /* A partir de 900px: prancha e formulário lado a lado. A prancha mostra
-   a frase no meio e o carimbo no canto. */
+   a marca em cima e a frase embaixo. */
 
 @media (min-width: 900px) {
 
@@ -274,8 +243,7 @@
         inset: var(--space-5);
     }
 
-    .login-statement,
-    .login-title-block {
+    .login-statement {
         display: block;
     }
 
