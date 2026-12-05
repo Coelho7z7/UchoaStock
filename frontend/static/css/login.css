@@ -53,8 +53,16 @@
 }
 
 .login-logo {
-    height: 32px;
+    height: 40px;
     width: auto;
+}
+
+/* O nome da empresa vem primeiro e maior: quem abre a tela precisa saber
+   de cara que é da Uchôa. O nome do sistema fica embaixo, de apoio. */
+.login-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: var(--leading-tight);
 }
 
 .login-brand-name {
@@ -62,6 +70,25 @@
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-tight);
     color: var(--color-text-invert);
+}
+
+.login-brand-system {
+    margin-top: var(--space-half);
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+}
+
+/* Rodapé da prancha, com o site da empresa. Só aparece com a prancha
+   lado a lado (900px, mais abaixo). */
+.login-hero-footer {
+    position: relative;
+    display: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+}
+
+.login-hero-footer a {
+    color: var(--color-brand-light);
 }
 
 /* A frase só aparece quando a prancha ganha a metade da tela (900px,
@@ -108,18 +135,40 @@
     max-width: 380px;
 }
 
-/* A única entrada animada da tela: o formulário aparece de leve. */
+/* Entrada da tela, numa sequência só: a margem da folha aparece, a
+   marca, o título e o texto sobem um depois do outro, e o formulário
+   chega junto com o título. Tudo termina em menos de um segundo. */
 @media (prefers-reduced-motion: no-preference) {
 
+    .login-hero::before {
+        animation: gs-login-fade 900ms var(--ease-out) backwards;
+    }
+
+    .login-brand,
+    .login-statement h1,
+    .login-statement p,
+    .login-hero-footer,
     .login-card {
-        animation: gs-login-card-in var(--duration-slower) var(--ease-emphasized) 120ms backwards;
+        animation: gs-login-rise var(--duration-slower) var(--ease-emphasized) backwards;
+    }
+
+    .login-brand { animation-delay: 80ms; }
+    .login-statement h1 { animation-delay: 180ms; }
+    .login-card { animation-delay: 220ms; }
+    .login-statement p { animation-delay: 300ms; }
+    .login-hero-footer { animation-delay: 420ms; }
+}
+
+@keyframes gs-login-fade {
+    from {
+        opacity: 0;
     }
 }
 
-@keyframes gs-login-card-in {
+@keyframes gs-login-rise {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(12px);
     }
 }
 
@@ -223,7 +272,9 @@
 }
 
 /* A partir de 900px: prancha e formulário lado a lado. A prancha mostra
-   a marca em cima e a frase embaixo. */
+   a marca em cima, a frase no meio e o site da empresa embaixo: com três
+   itens, o space-between deixa a frase centralizada na altura que sobra,
+   em qualquer tamanho de tela. */
 
 @media (min-width: 900px) {
 
@@ -243,8 +294,21 @@
         inset: var(--space-5);
     }
 
-    .login-statement {
+    .login-statement,
+    .login-hero-footer {
         display: block;
+    }
+
+    .login-logo {
+        height: 56px;
+    }
+
+    .login-brand {
+        gap: var(--space-4);
+    }
+
+    .login-brand-name {
+        font-size: var(--text-xl);
     }
 
     .login-form-side {

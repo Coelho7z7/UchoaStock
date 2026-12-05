@@ -29,7 +29,7 @@ func TestBuildDemo(t *testing.T) {
 		}
 	}
 
-	for _, asset := range []string{"css/tokens.css", "js/app.js", "demo/demo.css", "demo/demo.js"} {
+	for _, asset := range []string{"css/tokens.css", "js/app.js", "demo/demo.css", "demo/demo.js", "_headers"} {
 		if _, err := os.Stat(filepath.Join(outDir, asset)); err != nil {
 			t.Errorf("arquivo %s não foi copiado: %v", asset, err)
 		}

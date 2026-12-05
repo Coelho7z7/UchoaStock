@@ -70,8 +70,9 @@ func TestCrossSitePostIsBlocked(t *testing.T) {
 	}
 }
 
-// Com o ?v= certo o arquivo fica em cache; sem ele, o navegador confere o
-// ETag e recebe 304 quando nada mudou. Pasta não é listada.
+// Com o ?v= certo o arquivo fica em cache, e as fontes também; sem ele, o
+// navegador confere o ETag e recebe 304 quando nada mudou. Pasta não é
+// listada.
 func TestStaticFilesCache(t *testing.T) {
 	handler := NewHandler()
 	version := assetVersions["css/tokens.css"]
@@ -92,6 +93,10 @@ func TestStaticFilesCache(t *testing.T) {
 	versioned := get("/css/tokens.css?v="+version, "")
 	if versioned.Code != http.StatusOK || !strings.Contains(versioned.Header().Get("Cache-Control"), "immutable") {
 		t.Errorf("com ?v=: status %d, Cache-Control %q", versioned.Code, versioned.Header().Get("Cache-Control"))
+	}
+	font := get("/css/fonts/plex-sans-400.woff2", "")
+	if font.Code != http.StatusOK || !strings.Contains(font.Header().Get("Cache-Control"), "immutable") {
+		t.Errorf("fonte: status %d, Cache-Control %q", font.Code, font.Header().Get("Cache-Control"))
 	}
 	if got := get("/css/tokens.css", `"`+version+`"`).Code; got != http.StatusNotModified {
 		t.Errorf("ETag igual: status %d, esperado 304", got)
