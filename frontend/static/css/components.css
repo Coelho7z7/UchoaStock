@@ -577,8 +577,15 @@ input.form-error:focus {
    aumenta a especificidade, então vale a regra que vem por último. */
 @media (min-width: 1024px) {
 
+    /* Todas as células numa linha só, dividindo a largura, seja qual for
+       a quantidade (5 no dashboard, 3 nos relatórios). Com colunas
+       automáticas (auto-fit), a última linha às vezes não fechava, e o vão
+       mostrava o fundo da grade, que é a cor das divisórias, como um bloco
+       cinza. */
     .cards {
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
     }
 
     .cards .card:last-child:nth-child(odd) {
