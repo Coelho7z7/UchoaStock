@@ -1004,30 +1004,50 @@ input.form-error:focus {
 }
 
 .materials-tabs a {
+    position: relative;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     min-height: var(--touch-target);
-    margin-bottom: -1px;
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
     color: var(--color-text-subtle);
-    border-bottom: 2px solid transparent;
     text-decoration: none;
-    transition: color var(--duration-fast) ease,
-        border-color var(--duration-fast) ease;
+    transition: color var(--duration-fast) ease;
+}
+
+/* O sublinhado é uma linha que cresce do centro: cinza no hover, azul na
+   aba atual. transform anima liso, sem mexer no tamanho de nada. */
+.materials-tabs a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-border-strong);
+    transform: scaleX(0);
+    transition: transform var(--duration-base) var(--ease-emphasized),
+        background-color var(--duration-base) ease;
 }
 
 .materials-tabs a:hover {
     color: var(--color-text);
-    border-bottom-color: var(--color-border-strong);
     text-decoration: none;
+}
+
+.materials-tabs a:hover::after {
+    transform: scaleX(1);
 }
 
 .material-tab-active,
 .materials-tabs a.material-tab-active {
     color: var(--color-text);
-    border-bottom-color: var(--color-brand-soft);
+}
+
+.materials-tabs a.material-tab-active::after {
+    background: var(--color-brand-soft);
+    transform: scaleX(1);
 }
 
 /* Modais */

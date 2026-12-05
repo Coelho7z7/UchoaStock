@@ -230,9 +230,15 @@ material que acabou e ação que apaga. Não traga verde, amarelo nem
 dourado de volta. O texto do selo é o tom claro e o fundo é a mesma cor
 bem translúcida sobre a superfície.
 
-Animação só responde a uma ação da pessoa (abrir modal, enviar, destacar a
-linha que mudou). Nada de entrada em cascata, número que sobe ou efeito de
-hover que mexe o elemento. Rótulos em caixa normal, nunca em maiúsculas.
+Animação é curta e discreta: a entrada da página (blocos subindo 8px, um
+depois do outro), a faixa de números, a barrinha do menu, o sublinhado das
+abas, modal, toast e destaque da linha que mudou. Nada de número que sobe,
+brilho que atravessa ou hover que mexe o elemento de lugar, e nada que
+deixe `transform` valendo depois do fim (prende os modais; use `backwards`).
+Rótulos em caixa normal, nunca em maiúsculas.
+
+As fontes ficam em cache por um ano (`staticHandler`, em `render.go`): para
+trocar o arquivo de uma fonte, dê um nome novo a ele.
 
 Links e destaques usam `--color-brand-light` (`#8AC7FF`), não
 `--color-brand` — o azul cheio da marca só serve como preenchimento de
