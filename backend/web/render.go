@@ -158,9 +158,15 @@ func hashStatic(files fs.FS) map[string]string {
 // staticHandler serve CSS, JS, fontes e imagens. O conteúdo embutido não
 // tem data de modificação, então quem diz ao navegador se o arquivo mudou
 // é o ETag (o hash). Pedido com o ?v= certo pode ficar em cache por um
-// ano: quando o arquivo mudar, o endereço muda junto. Sem o ?v= (fontes,
-// imagens), o navegador confere o ETag a cada uso e recebe 304 se nada
-// mudou. Pasta não é listada.
+// ano: quando o arquivo mudar, o endereço muda junto. Sem o ?v= (imagens),
+// o navegador confere o ETag a cada uso e recebe 304 se nada mudou. Pasta
+// não é listada.
+//
+// As fontes também ficam em cache por um ano, mesmo sem ?v=: quem as pede
+// é o tokens.css, que não tem como saber o hash. Conferindo o ETag a cada
+// tela, o navegador mostrava a fonte do sistema até a resposta chegar e
+// trocava em seguida, e o texto "piscava". Por isso o arquivo de uma fonte
+// nunca muda: fonte nova entra com nome novo.
 func staticHandler() http.Handler {
 	files := http.FileServerFS(frontend.Static)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -171,7 +177,7 @@ func staticHandler() http.Handler {
 			return
 		}
 		w.Header().Set("ETag", `"`+version+`"`)
-		if r.URL.Query().Get("v") == version {
+		if r.URL.Query().Get("v") == version || strings.HasPrefix(name, "css/fonts/") {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		} else {
 			w.Header().Set("Cache-Control", "no-cache")
